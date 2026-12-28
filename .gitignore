@@ -1,5 +1,34 @@
-#所有
-.exe
-.txt
+# CMake build output
 /build/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/compile_commands.json
+/Testing/
+
+# Compiled binaries and intermediate files
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.pdb
+*.ilk
+
+# Local-only CMake preset overrides
 /CMakeUserPresets.json
+
+# IDE and temporary files
+/.vs/
+/.idea/
+*.log
+*.tmp
+*.bak
+
+# Empty nested checkout accidentally created inside this repository
+/CPU-sim/

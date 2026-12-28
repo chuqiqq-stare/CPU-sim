@@ -1,8 +1,10 @@
 #include <iostream>
+#include "run.cpp"
 
 using namespace std;
 
 main(){
-    cout<<1<<endl;
+    run r;
+    r.Prun();
     return 0;
 }
