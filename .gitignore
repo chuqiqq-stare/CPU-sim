@@ -1,0 +1,5 @@
+#所有
+.exe
+.txt
+/build/
+/CMakeUserPresets.json
