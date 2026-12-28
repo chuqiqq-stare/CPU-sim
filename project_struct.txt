@@ -1,0 +1,5 @@
+1数据结构：task类，属性：id,dur,priority;
+2优先队列实现:priority_queue类;
+3输入源：input_source类，按指定数量级生成固定测试用例
+4调度器：simulator类，实现资源调度模拟
+5运行:run类，实现项目运行
