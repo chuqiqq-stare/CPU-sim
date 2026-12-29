@@ -5,11 +5,13 @@ using namespace std;
 
 class task{
 private:
-    int id,dur,priority;
+    static int nextId;
+    int id;
+    int dur,priority;
     string name;
 public:
-    task(int i, int t, int p);
-    task(int i, int t, int p,string n);
+    task(int t, int p);
+    task(int t, int p,string n);
     bool operator<(const task& o) const;
     friend class simulator;  
 };

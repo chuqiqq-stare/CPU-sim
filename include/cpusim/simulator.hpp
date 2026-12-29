@@ -13,4 +13,5 @@ public:
     simulator()=default;
     void randomTaskProcess(int n);
     void taskProcess();
+    void addTaskProcess(task &t);
 };

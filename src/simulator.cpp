@@ -7,6 +7,7 @@ void simulator::randomTaskProcess(int n){
     t.taskcopy(this->tasks);
     taskProcess();
 }
+
 void simulator::taskProcess(){
       for(auto t:tasks){
             running.push(t);
@@ -15,6 +16,10 @@ void simulator::taskProcess(){
             task cur=running.top();
             running.pop();
             curTime+=cur.dur;
-            cout<<"任务:"<<cur.id<<" 已完成,消耗时间: "<<cur.dur<<",当前时间:"<<curTime<<endl;
+            cout<<"任务id:"<<cur.id<<" 名字:"<<cur.name<<" 优先级:"<<cur.priority<<" 状态:已完成,消耗时间:"<<cur.dur<<",当前时间:"<<curTime<<endl;
         }
+}
+
+void simulator::addTaskProcess(task &t){
+    tasks.push_back(t);
 }

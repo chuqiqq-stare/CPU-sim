@@ -16,7 +16,7 @@ input_source::input_source(int n){
             int TIME=dist_tim(rng);
             int PRO=dist_sig(rng);
 
-            tasks.push_back({i,TIME,PRO});
+            tasks.push_back({TIME,PRO});
         }
     }
 
