@@ -1,4 +1,5 @@
 #include "cpusim/PriorityQueue.hpp"
+using namespace std;
 
 const task& PriorityQueue::top()const{
     if(!empty()) return heap_[0];
@@ -34,33 +35,21 @@ bool PriorityQueue::higher(const task& a, const task& b) const noexcept{
 void PriorityQueue::siftUp(std::size_t index){
     while (index > 0) {
         const std::size_t parent = (index - 1) / 2;
-        if (!higher(heap_[index], heap_[parent])) {
-            break;
-        }
-        std::swap(heap_[index], heap_[parent]);
+        if (!higher(heap_[index], heap_[parent])) break;
+
+        swap(heap_[index], heap_[parent]);
         index = parent;
     }
 }
 
 void PriorityQueue::siftDown(std::size_t index){
-    const std::size_t count = heap_.size();
-    while (true) {
-        const std::size_t left = index * 2 + 1;
-        if (left >= count) {
-            break;
-        }
+    while(index<heap_.size()){
+        size_t left=index*2+1;
+        size_t right=index*2+2;
+        size_t strongchild=max(left,right);
+        if(higher(heap_[strongchild],heap_[index])) break;
 
-        const std::size_t right = left + 1;
-        std::size_t best = left;
-        if (right < count && higher(heap_[right], heap_[left])) {
-            best = right;
-        }
-
-        if (!higher(heap_[best], heap_[index])) {
-            break;
-        }
-
-        std::swap(heap_[index], heap_[best]);
-        index = best;
+        swap(heap_[index],heap_[strongchild]);
+        index=strongchild;
     }
 }
