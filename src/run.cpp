@@ -45,10 +45,11 @@ void run::CPUrunning(){
                     task cur(n,p,name);
                     cpuSim.addTaskProcess(cur);
                     cout<<"任务已添加"<<endl;
+                    cout<<"当前时间:"<<curTime<<endl;
                 }
 
                 else if(OrDer==2){
-                    curTime++;
+                    cout<<"当前时间:"<<curTime<<endl;
                 }
 
                 else if(OrDer==3){
@@ -59,7 +60,7 @@ void run::CPUrunning(){
                     cout<<"非法输入!"<<endl;
                 }
                 cpuSim.taskProcess();
-                cout<<"当前时间:"<<curTime<<endl;
+                
             }
             cpuSim.clearTaskProcess();
             cout<<"任务运行结束"<<endl;  

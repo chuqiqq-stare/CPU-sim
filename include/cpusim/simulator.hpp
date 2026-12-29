@@ -17,4 +17,5 @@ public:
     void addTaskProcess(task &t);
     void clearTaskProcess();
     bool empty(){return running.empty();}
+    friend class run;
 };

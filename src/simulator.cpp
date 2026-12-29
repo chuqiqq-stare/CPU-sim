@@ -16,12 +16,17 @@ void simulator::taskProcess(){
             running.pop_front();
             cout<<"任务id:"<<cur.id<<" 名字:"<<cur.name<<" 优先级:"<<cur.priority<<" 状态:已完成 "<<"消耗时间: "<<cur.dur<<" 当前时间: "<<curTime<<endl;
         } 
-        curTime=cur.finishTime;
+        else{
+        cout<<"当前时间片正在运行任务:"<<running.front().name<<endl;
+        curTime++;
+    }
     }
     else{
+        if(!waiting.empty()){
         running.push_back(waiting.top());
         running.front().finishTime=curTime+running.front().dur;
         waiting.pop();
+        }
     }
 }
 
