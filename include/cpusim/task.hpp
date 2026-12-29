@@ -8,6 +8,7 @@ private:
     static int nextId;
     int id;
     int dur,priority;
+    int finishTime;
     string name;
 public:
     task(int t, int p);

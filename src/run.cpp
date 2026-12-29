@@ -6,27 +6,32 @@ using namespace std;
 void run::CPUrunning(){
     system("chcp 65001 > nul");
     cout<<"CPU开始运行\n";
+    simulator cpuSim;
    
     while(true){
         cout<<"请选择当前时间片需要的运行方式:\n";
         cout<<"如需要运行指定任务请输入t\n";
-        cout<<"需要测试随机任务用例请输入r\n";
+     //   cout<<"需要测试随机任务用例请输入r\n";此选项先禁用
         cout<<"需要关闭CPU请输入close\n";
         cout.flush();//单打印后立即刷新输出，并在读取输入失败时退出循环，避免输出滞留或 EOF 时空转。
         string order;
         if (!(cin >> order)) {
             break;
         }
-        simulator cpuSim;
+
         if(order=="t"){
             while(true){
                 cout<<"请选择指令:"<<endl;
                 cout<<"输入1:增加长度n的工作的名字和优先级p"<<endl;
                 cout<<"输入2:这个时间片没有新的工作"<<endl;
+                cout<<"输入3:结束所有就绪任务"<<endl;
+
                 int OrDer;
+
                 if(!(cin>>OrDer)){
                     break;
                 }
+
                 if(OrDer==1){
                     
                     int n,p;
@@ -41,26 +46,41 @@ void run::CPUrunning(){
                     cpuSim.addTaskProcess(cur);
                     cout<<"任务已添加"<<endl;
                 }
-                if(OrDer==2){
+
+                else if(OrDer==2){
+                    curTime++;
+                }
+
+                else if(OrDer==3){
                     break;
                 }
+
+                else {
+                    cout<<"非法输入!"<<endl;
+                }
+                cpuSim.taskProcess();
+                cout<<"当前时间:"<<curTime<<endl;
             }
-            cout<<"任务开始运行"<<endl;
-            cpuSim.taskProcess();
+            cpuSim.clearTaskProcess();
+            cout<<"任务运行结束"<<endl;  
         }
-        else if(order=="r"){
+
+        /*else if(order=="r"){
             cout<<"请输入需要测试的数量级:n"<<endl;
             int n;
+
             if(!(cin>>n)){
                 break;
             }
+
             cpuSim.randomTaskProcess(n);
-        }
+        }*/
         else if(order=="close") {
             break;
         }
         else{
             cout<<"非法输入!"<<endl;
+            continue;
         }
     }
     cout<<"CPU已关闭"<<endl;

@@ -1,5 +1,6 @@
 #include <bits/stdc++.h>
 #include "cpusim/task.hpp"
+#include "PriorityQueue.hpp"
 
 using namespace std;
 
@@ -8,6 +9,6 @@ private:
     vector<task> tasks;//任务存储表
 public:
     input_source(int n);
-    void taskcopy(vector<task> &t);//拷贝任务存储
+    void taskcopy(PriorityQueue &t);//拷贝任务存储
 
 };

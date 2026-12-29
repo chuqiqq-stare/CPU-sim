@@ -4,22 +4,33 @@ using namespace std;
 
 void simulator::randomTaskProcess(int n){
     input_source t(n);
-    t.taskcopy(this->tasks);
+    t.taskcopy(this->waiting);
     taskProcess();
 }
 
 void simulator::taskProcess(){
-      for(auto t:tasks){
-            running.push(t);
-        }
-        while(!running.empty()){
-            task cur=running.top();
-            running.pop();
-            curTime+=cur.dur;
-            cout<<"任务id:"<<cur.id<<" 名字:"<<cur.name<<" 优先级:"<<cur.priority<<" 状态:已完成,消耗时间:"<<cur.dur<<",当前时间:"<<curTime<<endl;
-        }
+
+    if(!running.empty()){
+        task cur=running.front();
+        if(cur.finishTime==curTime){
+            running.pop_front();
+            cout<<"任务id:"<<cur.id<<" 名字:"<<cur.name<<" 优先级:"<<cur.priority<<" 状态:已完成 "<<"消耗时间: "<<cur.dur<<" 当前时间: "<<curTime<<endl;
+        } 
+        curTime=cur.finishTime;
+    }
+    else{
+        running.push_back(waiting.top());
+        running.front().finishTime=curTime+running.front().dur;
+        waiting.pop();
+    }
 }
 
 void simulator::addTaskProcess(task &t){
-    tasks.push_back(t);
+    waiting.push(t);
+}
+
+void simulator::clearTaskProcess(){
+    while(!running.empty()||!waiting.empty()){
+        taskProcess();
+    }
 }
