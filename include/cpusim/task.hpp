@@ -6,9 +6,10 @@ using namespace std;
 class task{
 private:
     int id,dur,priority;
-    int finish=-1;
+    string name;
 public:
     task(int i, int t, int p);
+    task(int i, int t, int p,string n);
     bool operator<(const task& o) const;
     friend class simulator;  
 };

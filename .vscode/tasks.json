@@ -74,7 +74,8 @@
                 "${fileDirname}\\${fileBasenameNoExtension}.exe",
                 "-Wall",
                 "-Wextra",
-                "-Wpedantic"
+                "-Wpedantic",
+                "-I${workspaceFolder}/include"
             ],
             "options": {
                 "cwd": "D:/123pan/Downloads/winlibs-x86_64-posix-seh-gcc-15.2.0-mingw-w64msvcrt-13.0.0-r4/mingw64/bin"

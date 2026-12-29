@@ -43,13 +43,26 @@ void PriorityQueue::siftUp(std::size_t index){
 }
 
 void PriorityQueue::siftDown(std::size_t index){
-    while(index<heap_.size()){
-        size_t left=index*2+1;
-        size_t right=index*2+2;
-        size_t strongchild=max(left,right);
-        if(higher(heap_[strongchild],heap_[index])) break;
+    const size_t count = heap_.size();
 
-        swap(heap_[index],heap_[strongchild]);
-        index=strongchild;
+    while (true) {
+        const size_t left = index * 2 + 1;
+        if (left >= count) {
+            break; 
+        }
+
+        const size_t right = left + 1;
+        size_t bestChild = left;
+
+        if (right < count && higher(heap_[right], heap_[left])) {
+            bestChild = right; // 右孩子优先级更高
+        }
+
+        if (!higher(heap_[bestChild], heap_[index])) {
+            break;
+        }
+
+        swap(heap_[index], heap_[bestChild]);
+        index = bestChild;
     }
 }

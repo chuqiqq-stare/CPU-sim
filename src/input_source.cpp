@@ -20,7 +20,7 @@ input_source::input_source(int n){
         }
     }
 
-void input_source::copy(vector<task> &t){
+void input_source::taskcopy(vector<task> &t){
     for(auto tk:tasks){
         t.push_back(tk);
     }

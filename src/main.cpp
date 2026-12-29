@@ -1,10 +1,8 @@
 #include <iostream>
-#include "run.cpp"
+#include "cpusim/run.hpp"
 
-using namespace std;
-
-main(){
-    run r;
-    r.Prun();
-    return 0;
+int main(){
+   run r;
+   r.CPUrunning();
+   return 0;
 }

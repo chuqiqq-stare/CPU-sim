@@ -10,6 +10,7 @@
       "name": "default",
       "displayName": "Default Debug",
       "description": "Configure cpu-sim in the local build directory",
+      "generator": "MinGW Makefiles",
       "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
