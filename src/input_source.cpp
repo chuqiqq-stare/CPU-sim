@@ -1,29 +1,22 @@
 #include <bits/stdc++.h>
 #include <iostream>
+#include <random>
 #include "cpusim/task.hpp"
 #include "cpusim/input_source.hpp"
 using namespace std;
 
+task input_source::getTaskCopy(){
+    random_device rd;
+    mt19937 rng(rd());
 
-input_source::input_source(int n){
-    
-        mt19937 rng(20261128);//固定种子
+    uniform_int_distribution<int> dist_dur(1,100);
+    uniform_int_distribution<int> dist_pri(-20,19);
 
-        uniform_int_distribution<int> dist_tim(1, 20);    // [1,20]
-        uniform_int_distribution<int> dist_sig(-20, 19);     // [-20,19]
+    int DUR=dist_dur(rng);
+    int PRI=dist_pri(rng);
 
-        for(int i=1;i<=n;i++){
-            int TIME=dist_tim(rng);
-            int PRO=dist_sig(rng);
-
-            tasks.push_back({TIME,PRO});
-        }
-    }
-
-void input_source::taskcopy(PriorityQueue &t){
-    for(auto tk:tasks){
-        t.push(tk);
-    }
+    task t(DUR,PRI);
+    return t;
 }
         
     

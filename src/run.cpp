@@ -11,7 +11,7 @@ void run::CPUrunning(){
     while(true){
         cout<<"请选择当前时间片需要的运行方式:\n";
         cout<<"如需要运行指定任务请输入t\n";
-     //   cout<<"需要测试随机任务用例请输入r\n";此选项先禁用
+        cout<<"需要测试随机任务用例请输入r\n";
         cout<<"需要关闭CPU请输入close\n";
         cout.flush();//单打印后立即刷新输出，并在读取输入失败时退出循环，避免输出滞留或 EOF 时空转。
         string order;
@@ -50,6 +50,7 @@ void run::CPUrunning(){
 
                 else if(OrDer==2){
                     cout<<"当前时间:"<<curTime<<endl;
+                    if(cpuSim.empty()) curTime++;
                 }
 
                 else if(OrDer==3){
@@ -66,7 +67,7 @@ void run::CPUrunning(){
             cout<<"任务运行结束"<<endl;  
         }
 
-        /*else if(order=="r"){
+        else if(order=="r"){
             cout<<"请输入需要测试的数量级:n"<<endl;
             int n;
 
@@ -75,7 +76,7 @@ void run::CPUrunning(){
             }
 
             cpuSim.randomTaskProcess(n);
-        }*/
+        }
         else if(order=="close") {
             break;
         }

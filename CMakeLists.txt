@@ -6,12 +6,27 @@ project(cpu-sim
     LANGUAGES CXX
 )
 
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
+
 add_library(cpusim
     src/PriorityQueue.cpp
     src/input_source.cpp
     src/simulator.cpp
     src/task.cpp
 )
+
+add_executable(cpu-sim-gui
+    gui/main.cpp
+    gui/MainWindow.cpp
+    gui/MainWindow.hpp
+    gui/BackendAdapter.cpp
+    gui/BackendAdapter.hpp
+)
+
+target_link_libraries(cpu-sim-gui PRIVATE Qt6::Widgets)
+target_compile_features(cpu-sim-gui PRIVATE cxx_std_20)
+add_dependencies(cpu-sim-gui cpu-sim)
 
 target_include_directories(cpusim
     PUBLIC
