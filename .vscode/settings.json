@@ -1,4 +1,5 @@
 {
+  "cmake.buildDirectory": "${workspaceFolder}/build-qt",
   "C_Cpp_Runner.cCompilerPath": "D:/123pan/Downloads/winlibs-x86_64-posix-seh-gcc-15.2.0-mingw-w64msvcrt-13.0.0-r4/mingw64/bin/gcc.exe",
   "C_Cpp_Runner.cppCompilerPath": "D:/123pan/Downloads/winlibs-x86_64-posix-seh-gcc-15.2.0-mingw-w64msvcrt-13.0.0-r4/mingw64/bin/g++.exe",
   "C_Cpp_Runner.debuggerPath": "D:/123pan/Downloads/winlibs-x86_64-posix-seh-gcc-15.2.0-mingw-w64msvcrt-13.0.0-r4/mingw64/bin/gdb.exe",

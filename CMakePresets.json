@@ -15,6 +15,21 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
       }
+    },
+    {
+      "name": "qt-mingw",
+      "displayName": "Qt 6.4.2 MinGW GUI",
+      "description": "Build the Qt frontend with the MinGW 13.2 toolchain shipped for this Qt kit",
+      "generator": "MinGW Makefiles",
+      "binaryDir": "${sourceDir}/build-qt",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_COMPILER": "C:/ProgramData/mingw64/mingw64/bin/g++.exe",
+        "CMAKE_MAKE_PROGRAM": "C:/ProgramData/mingw64/mingw64/bin/mingw32-make.exe",
+        "CMAKE_PREFIX_PATH": "C:/Qt/6.4.2/mingw_64",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CPU_SIM_BUILD_GUI": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -22,6 +37,11 @@
       "name": "default",
       "displayName": "Build cpu-sim",
       "configurePreset": "default"
+    },
+    {
+      "name": "qt-mingw",
+      "displayName": "Build cpu-sim with Qt GUI",
+      "configurePreset": "qt-mingw"
     }
   ]
 }

@@ -3,6 +3,7 @@
     {
       "name": "Windows x64 (MinGW GCC)",
       "compilerPath": "D:/123pan/Downloads/winlibs-x86_64-posix-seh-gcc-15.2.0-mingw-w64msvcrt-13.0.0-r4/mingw64/bin/g++.exe",
+      "compileCommands": "${workspaceFolder}/build-qt/compile_commands.json",
       "includePath": [
         "${workspaceFolder}/include",
         "${workspaceFolder}/src",
