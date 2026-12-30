@@ -32,8 +32,9 @@ void run::CPUrunning(){
                     break;
                 }
 
+                cout<<"当前时间:"<<curTime<<endl;
+
                 if(OrDer==1){
-                    
                     int n,p;
                     string name;
                     cout<<"请输入长度n:"<<endl;
@@ -45,11 +46,9 @@ void run::CPUrunning(){
                     task cur(n,p,name);
                     cpuSim.addTaskProcess(cur);
                     cout<<"任务已添加"<<endl;
-                    cout<<"当前时间:"<<curTime<<endl;
                 }
 
                 else if(OrDer==2){
-                    cout<<"当前时间:"<<curTime<<endl;
                     if(cpuSim.empty()) curTime++;
                 }
 

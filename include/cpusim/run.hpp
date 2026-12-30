@@ -4,7 +4,7 @@
 #include <iostream>
 using namespace std;
 
-class run{
+class run:public simulator{
 public:
     run()=default;
 

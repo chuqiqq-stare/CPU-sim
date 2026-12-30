@@ -30,7 +30,6 @@ void simulator::randomTaskProcess(int n){
 }
 
 void simulator::taskProcess(){
-
     if(!running.empty()){
         task cur=running.front();
        
@@ -48,6 +47,7 @@ void simulator::taskProcess(){
         running.push_back(waiting.top());
         running.front().finishTime=curTime+running.front().dur;
         waiting.pop();
+        curTime++;
         }
     }
 }
@@ -58,6 +58,7 @@ void simulator::addTaskProcess(task &t){
 
 void simulator::clearTaskProcess(){
     while(!running.empty()||!waiting.empty()){
+        cout<<"当前时间: "<<curTime<<endl;
         taskProcess();
     }
 }

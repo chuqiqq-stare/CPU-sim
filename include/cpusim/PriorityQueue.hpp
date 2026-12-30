@@ -32,8 +32,7 @@ private:
     // 堆的存储：heap_[0] 为堆顶，heap_[i] 的孩子为 2i+1 / 2i+2，父为 (i-1)/2。
     std::vector<task> heap_;
 
-    // 比较 a 是否"高于" b —— 统一复用 Task 的比较语义，
-    // 避免 tie-break 规则在 Task 与 PriorityQueue 两处漂移。
+    // 比较 a 是否"高于" b
     bool higher(const task& a, const task& b) const noexcept;
 
     // 向上调整：index 处的元素可能与父节点违反堆序，向上冒泡到合适位置。

@@ -9,7 +9,6 @@ class simulator{
 private:
     PriorityQueue waiting;//任务就绪存储列，按id
     list<task> running;//运行中队列
-    int p=0;//指向任务压入顺序的游标
 public:
     simulator()=default;
     void randomTaskProcess(int n);
