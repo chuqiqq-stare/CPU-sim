@@ -8,4 +8,5 @@ class input_source{
 public:
     input_source()=default;
     task getTaskCopy();//拷贝任务存储
+    
 };
