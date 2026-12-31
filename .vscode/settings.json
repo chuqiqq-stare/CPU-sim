@@ -44,5 +44,6 @@
   "files.associations": {
     "*.h": "cpp",
     "*.hpp": "cpp"
-  }
+  },
+  "C_Cpp.errorSquiggles": "disabled"
 }
