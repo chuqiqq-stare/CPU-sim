@@ -46,10 +46,8 @@ set_target_properties(cpu-sim PROPERTIES
 if(CPU_SIM_BUILD_GUI)
     add_executable(cpu-sim-gui
         gui/main.cpp
-        gui/MainWindow.cpp
-        gui/MainWindow.hpp
-        gui/BackendAdapter.cpp
-        gui/BackendAdapter.hpp
+        gui/terminalwidget.cpp
+        gui/terminalwidget.hpp
     )
 
     target_link_libraries(cpu-sim-gui PRIVATE Qt6::Widgets)

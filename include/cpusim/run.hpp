@@ -7,6 +7,5 @@ using namespace std;
 class run:public simulator{
 public:
     run()=default;
-
     void CPUrunning();
 };
