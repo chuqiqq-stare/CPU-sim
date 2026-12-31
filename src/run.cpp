@@ -43,9 +43,13 @@ void run::CPUrunning(){
                     cin>>name;
                     cout<<"请输入优先级p:"<<endl;
                     cin>>p;
+                    if((n>=1&&n<=100)&&(p>=-20&&p<=19)){
                     task cur(n,p,name);
                     cpuSim.addTaskProcess(cur);
-                    cout<<"任务已添加"<<endl;
+                    cout<<"任务已添加"<<endl;}
+                    else{
+                        cout<<"非法数据"<<endl;
+                    }
                 }
 
                 else if(OrDer==2){
